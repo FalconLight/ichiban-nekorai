@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NEKORAI - ICHIBAN</title>
+<meta name="description" content="Fondo animado 16:9 para la presentacion de cosplay de NEKORAI en el evento Ichiban. Estilo videojuego de pelea con barras de vida, grafiti y musica de YouTube.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--red:#811710;--y:#ffd400;--c:#00e5ff;--m:#ff2d8a}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:grid;place-items:center}
+#stage{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;container-type:size;overflow:hidden;background:#150403;font-family:Anton,Impact,sans-serif;color:#fff;user-select:none}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+#stage>*:not(canvas){position:absolute}
+#hud{top:3cqw;left:3cqw;right:3cqw;display:flex;align-items:flex-start;gap:1.6cqw}
+.side{flex:1}
+.side b{display:block;font-weight:400;font-size:3cqw;letter-spacing:.12em;text-shadow:.2cqw .2cqw 0 #000}
+.side i{display:block;height:2.4cqw;border:.25cqw solid #fff;background:linear-gradient(90deg,#ffd400,#ff6a00 70%,#ff2d8a);box-shadow:.3cqw .3cqw 0 #000;clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}
+.r{text-align:right}
+.r i{clip-path:polygon(3% 0,100% 0,100% 100%,0 100%);background:linear-gradient(270deg,#00e5ff,#2f7bff 70%,#ff2d8a)}
+#timer{width:8cqw;height:6.5cqw;margin-top:.2cqw;display:grid;place-items:center;font-size:4.6cqw;background:#000;border:.3cqw solid var(--y);transform:skew(-8deg);box-shadow:.4cqw .4cqw 0 var(--m)}
+#title{left:0;right:0;top:50%;margin-top:-13cqw;text-align:center}
+.ev{display:inline-block;font-family:'Permanent Marker',cursive;font-size:5cqw;color:var(--y);transform:rotate(-4deg);text-shadow:.3cqw .3cqw 0 #000,.6cqw .6cqw 0 var(--m);letter-spacing:.12em}
+h1{position:relative;display:inline-block;margin:0;font-weight:400;font-size:19cqw;line-height:1;letter-spacing:.02em;transform:skew(-8deg);-webkit-text-stroke:.3cqw #000;text-shadow:.6cqw .6cqw 0 var(--m),1.2cqw 1.2cqw 0 var(--red),1.8cqw 1.8cqw 0 #000}
+h1::before,h1::after{content:attr(data-t);position:absolute;inset:0;-webkit-text-stroke:0;text-shadow:none;opacity:0}
+h1::before{color:var(--c);clip-path:inset(0 0 58% 0);animation:gl 3.2s steps(1) infinite}
+h1::after{color:var(--y);clip-path:inset(58% 0 0 0);animation:gl 3.2s steps(1) infinite reverse}
+@keyframes gl{0%,88%,100%{opacity:0;transform:none}90%{opacity:.95;transform:translate(-1cqw,0)}94%{opacity:.95;transform:translate(.9cqw,.3cqw)}97%{opacity:0}}
+#hint{bottom:4.5cqw;left:0;right:0;text-align:center;font-size:3.2cqw;letter-spacing:.3em;text-shadow:.25cqw .25cqw 0 #000;animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#round{inset:0;display:grid;place-items:center;font-size:15cqw;font-style:italic;opacity:0;pointer-events:none;-webkit-text-stroke:.3cqw #000;text-shadow:.7cqw .7cqw 0 var(--m),1.4cqw 1.4cqw 0 #000}
+#round.show{animation:pop 1.4s forwards}
+#round.f{color:var(--y);font-size:19cqw}
+@keyframes pop{0%{opacity:0;transform:scale(3)}18%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+#title,#hud,#hint{transition:opacity .4s}
+#stage.intro #title{opacity:.15}
+#yt{right:2cqw;bottom:2cqw;width:20cqw;aspect-ratio:16/9;border:.25cqw solid #fff;background:#000;z-index:3;transition:opacity .3s}
+#yt iframe{width:100%;height:100%;display:block}
+#stage.hidev #yt{opacity:0;pointer-events:none}
+#bpm{left:2cqw;bottom:2cqw;font-size:2cqw;letter-spacing:.1em;opacity:0;transition:opacity .4s;text-shadow:.15cqw .15cqw 0 #000}
+#bpm.on{opacity:1}
+#start{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(10,2,2,.82);z-index:5}
+#start.off{display:none}
+#start button{font-family:Anton,Impact,sans-serif;font-size:3cqw;letter-spacing:.12em;padding:1.2cqw 4cqw;border:.25cqw solid #fff;background:var(--red);color:#fff;cursor:pointer;transform:skew(-8deg);box-shadow:.4cqw .4cqw 0 var(--y)}
+#start small{font-family:system-ui,sans-serif;font-size:1.7cqw;color:#ddd;text-align:center;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="bg"></canvas>
+<div id="hud"><div class="side"><b>PLAYER 1</b><i></i></div><div id="timer">99</div><div class="side r"><b>PLAYER 2</b><i></i></div></div>
+<div id="title"><span class="ev">ICHIBAN</span><br><h1 data-t="NEKORAI">NEKORAI</h1></div>
+<div id="hint">PRESS START</div>
+<div id="round"></div>
+<div id="yt"><div id="ytp"></div></div>
+<div id="bpm"></div>
+<div id="start">
+<button id="go">INICIAR</button>
+<small>Al iniciar suena el video y se activa la pantalla completa.<br>Teclas: T marcar el ritmo (toca varias veces al compas), [ y ] ajustar BPM,<br>F pantalla completa, V ocultar video, M silenciar, R repetir intro</small>
+</div>
+</div>
+<script>
+const st=document.getElementById('stage'),cv=document.getElementById('bg'),ctx=cv.getContext('2d'),ttl=document.getElementById('title');
+let W,H,ht=document.createElement('canvas');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function halftone(){ht.width=W;ht.height=H;const c=ht.getContext('2d'),s=W/70;
+for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){const d1=Math.hypot(x,H-y)/(W*.45),d2=Math.hypot(W-x,y)/(W*.45),k=Math.max(0,1-Math.min(d1,d2));
+if(k>0){c.fillStyle=d1<d2?'rgba(0,229,255,.6)':'rgba(255,45,138,.6)';c.beginPath();c.arc(x+(Math.round(y/s)%2)*s/2,y,s*.46*k,0,6.283);c.fill()}}}
+function size(){const r=st.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.height*d);halftone()}
+addEventListener('resize',size);document.addEventListener('fullscreenchange',()=>setTimeout(size,100));size();
+const cols=['#ffd400','#00e5ff','#ff2d8a','#ff6a00'];
+const splats=[...Array(11)].map((_,i)=>({x:rnd(.04,.96),y:rnd(.08,.96),r:rnd(.05,.13),c:cols[i%4],rot:rnd(0,6.28),sp:rnd(-.25,.25),a:rnd(.2,.42),pts:[...Array(16)].map((_,k)=>k%2?rnd(.35,.6):rnd(.9,1.6))}));
+const emb=[...Array(80)].map(()=>({x:rnd(0,1),y:rnd(0,1),v:rnd(.4,1.6),s:rnd(2,6),p:rnd(0,6),c:cols[Math.floor(rnd(0,4))]}));
+let bpm=128,origin=performance.now(),lv=0,taps=[];
+const bpmEl=document.getElementById('bpm');let bpmT;
+function showBpm(){bpmEl.textContent='BPM '+Math.round(bpm);bpmEl.classList.add('on');clearTimeout(bpmT);bpmT=setTimeout(()=>bpmEl.classList.remove('on'),1500)}
+function tap(){const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);taps=taps.slice(-8);origin=n;
+if(taps.length>1){bpm=Math.max(60,Math.min(220,60000/((taps[taps.length-1]-taps[0])/(taps.length-1))))}showBpm()}
+function band(y,h,col,off){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-W*.1+off,y);ctx.lineTo(W*1.1+off,y-H*.2);ctx.lineTo(W*1.1+off,y-H*.2+h);ctx.lineTo(-W*.1+off,y+h);ctx.fill()}
+function frame(ms){
+const t=ms/1000,ph=(ms-origin)/60000*bpm,tg=Math.pow(Math.max(0,Math.cos(ph*6.283)),4)*.6;
+lv+=(tg-lv)*.35;
+const g=ctx.createRadialGradient(W/2,H*.55,0,W/2,H*.55,W*.75);g.addColorStop(0,'#a81f15');g.addColorStop(.5,'#811710');g.addColorStop(1,'#180403');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.translate(W/2,H*.55);ctx.rotate(t*.05);const n=40;
+for(let i=0;i<n;i++){const a=i/n*6.283,w=3.1416/n*(.6+lv*.35);ctx.fillStyle=i%2?'rgba(0,0,0,.25)':'rgba(255,212,0,.08)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,W,a,a+w);ctx.closePath();ctx.fill()}
+ctx.restore();
+ctx.globalAlpha=.14;band(H*.78,H*.09,'#00e5ff',Math.sin(t*.6)*W*.03);band(H*.95,H*.06,'#ffd400',Math.cos(t*.5)*W*.03);
+ctx.globalAlpha=1;ctx.drawImage(ht,0,0);
+for(const p of splats){ctx.save();ctx.translate(p.x*W,p.y*H);ctx.rotate(p.rot+t*p.sp);const R=p.r*W*(1+lv*.3);ctx.globalAlpha=p.a;ctx.fillStyle=p.c;ctx.beginPath();
+p.pts.forEach((k,i)=>{const a=i/p.pts.length*6.283,x=Math.cos(a)*R*k,y=Math.sin(a)*R*k;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.restore()}
+ctx.globalAlpha=.85;
+for(const e of emb){e.y-=e.v*.0016*(1+lv*3);if(e.y<-.02){e.y=1.02;e.x=Math.random()}ctx.fillStyle=e.c;ctx.fillRect(e.x*W+Math.sin(t+e.p)*12,e.y*H,e.s*W/1280,e.s*W/1280)}
+ctx.globalAlpha=1;const v=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.65);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.65)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(255,255,255,'+(lv*.07)+')';ctx.fillRect(0,0,W,H);
+ttl.style.transform='translateY('+(Math.sin(t*1.5)*.6)+'cqw) scale('+(1+lv*.04)+')';
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const VID='S_wvvA0eels';let yt,ytReady=false,want=false;
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:VID,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,loop:1,playlist:VID,modestbranding:1},events:{onReady:()=>{ytReady=true;if(want)yt.playVideo()}}})};
+const rd=document.getElementById('round');
+function intro(){st.classList.add('intro');rd.className='';rd.textContent='ROUND 1';void rd.offsetWidth;rd.className='show';
+setTimeout(()=>{rd.textContent='FIGHT!';rd.className='';void rd.offsetWidth;rd.className='show f'},1500);
+setTimeout(()=>{rd.className='';st.classList.remove('intro')},3000)}
+async function fs(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}}
+document.getElementById('go').onclick=async()=>{
+document.getElementById('start').classList.add('off');
+want=true;try{if(ytReady)yt.playVideo()}catch(e){}
+origin=performance.now();
+try{await document.documentElement.requestFullscreen()}catch(e){}
+setTimeout(size,200);intro()};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+if(k==='f')fs();else if(k==='t')tap();
+else if(k===']'){bpm=Math.min(220,bpm+1);showBpm()}else if(k==='['){bpm=Math.max(60,bpm-1);showBpm()}
+else if(k==='v')st.classList.toggle('hidev');
+else if(k==='m'){try{yt.isMuted()?yt.unMute():yt.mute()}catch(x){}}
+else if(k==='r')intro();
+else if(k==='escape'&&!document.fullscreenElement)document.getElementById('start').classList.remove('off')});
+</script>
+</body>
+</html>
